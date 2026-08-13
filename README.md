@@ -53,7 +53,8 @@ A API trabalha com:
     │   ├── store.go
     │   └── store_test.go
     ├── docs/
-    │   └── API.md
+    │   ├── API.md
+    │   └── user-flow.png
     ├── frontend/
     │   ├── public/
     │   ├── src/
@@ -61,6 +62,45 @@ A API trabalha com:
     │   └── vite.config.js
     ├── .gitignore
     └── README.md
+
+## User Flow
+
+O fluxo principal da aplicação está representado no diagrama abaixo:
+
+![User Flow do Mini Kanban](docs/user-flow.png)
+
+O fluxo contempla o carregamento inicial das tarefas e as principais ações disponíveis no quadro: criação, edição, movimentação entre status e exclusão.
+
+## Decisões técnicas
+
+### Backend
+
+- A API foi desenvolvida utilizando apenas a biblioteca padrão do Go, com `net/http`, mantendo a solução simples e adequada ao escopo do desafio.
+- O acesso às tarefas foi isolado em uma camada de store, separando o armazenamento das regras HTTP.
+- O armazenamento em memória utiliza sincronização para permitir acesso concorrente seguro às tarefas.
+- As validações de entrada são realizadas no backend, incluindo título obrigatório, status permitido, JSON válido e identificação da tarefa.
+- Foram adicionados testes automatizados para os handlers HTTP e para a camada de armazenamento.
+- O CORS foi configurado especificamente para o endereço utilizado pelo frontend durante o desenvolvimento.
+
+### Frontend
+
+- O frontend foi desenvolvido com React e Vite, mantendo uma estrutura enxuta e sem dependências desnecessárias.
+- O estado das tarefas é mantido no React e sincronizado com a API após operações de criação, edição, movimentação e exclusão.
+- A movimentação das tarefas utiliza a própria atualização da entidade através de `PUT /tasks/{id}`.
+- A interface foi organizada em três colunas correspondentes aos estados `todo`, `in_progress` e `done`.
+- Foram implementados estados de carregamento e feedback de erro para as operações com a API.
+- A exclusão exige confirmação do usuário antes de remover a tarefa.
+
+## Limitações conhecidas e melhorias futuras
+
+- As tarefas são armazenadas somente em memória e são perdidas quando o backend é reiniciado.
+- Não existe autenticação ou controle de usuários, pois isso não faz parte do escopo atual.
+- A API utiliza uma origem CORS fixa para o ambiente local de desenvolvimento.
+- O endereço da API utilizado pelo frontend está configurado para execução local.
+- Como evolução, a aplicação poderia utilizar persistência em banco de dados.
+- O frontend poderia utilizar variáveis de ambiente para configurar a URL da API.
+- Poderiam ser adicionados testes automatizados de interface e integração ponta a ponta.
+- A movimentação entre colunas poderia evoluir para suporte a drag and drop.
 
 ## Como executar
 
