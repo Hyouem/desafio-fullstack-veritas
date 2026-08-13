@@ -4,6 +4,10 @@ Aplicação Fullstack de gerenciamento de tarefas em formato Kanban.
 
 O projeto permite criar, listar, editar, mover e excluir tarefas através de uma interface React integrada a uma API REST desenvolvida em Go.
 
+## Preview
+
+![Mini Kanban em execução](docs/mini-kanban-preview.png)
+
 ## Tecnologias
 
 ### Backend
